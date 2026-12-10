@@ -1,0 +1,7 @@
+.{
+    .name = ._2026,
+    .version = "0.0.0",
+    .fingerprint = 0x20e2bb55a759d9c0, // Changing this has security and trust implications.
+    .minimum_zig_version = "0.18.0-dev.1452+1261d08ff",
+    .paths = .{ "build.zig", "build.zig.zon", "src" },
+}
