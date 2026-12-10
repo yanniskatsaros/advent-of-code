@@ -26,5 +26,5 @@ Git will ignore the `data/` directory.
 
 ## Coding
 
-- To add a day, copy `src/day1.zig` to `src/dayN.zig` and add its two functions to the day switch in `src/main.zig`. Each part receives the file contents and a writer for its answer. 
+- To add a day, copy `src/day1.zig` to `src/dayN.zig` and add its two functions to the day switch in `src/main.zig`. Each part receives a `SolveContext` from `src/solve.zig` with the file contents and a writer for its answer.
 - If/when you need shared helpers, put them in `src/utils.zig` and import them with `@import("utils.zig")`.

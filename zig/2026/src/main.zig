@@ -1,7 +1,8 @@
 const std = @import("std");
 const day1 = @import("day1.zig");
+const SolveContext = @import("solve.zig").SolveContext;
 
-const Solve = *const fn ([]const u8, *std.Io.Writer) anyerror!void;
+const Solve = *const fn (SolveContext) anyerror!void;
 
 pub fn main(init: std.process.Init) !void {
     const arena = init.arena.allocator();
@@ -28,7 +29,8 @@ pub fn main(init: std.process.Init) !void {
 
     var buffer: [1024]u8 = undefined;
     var stdout: std.Io.File.Writer = .init(.stdout(), init.io, &buffer);
-    try parts[part - 1](input, &stdout.interface);
+    const solve = parts[part - 1];
+    try solve(.{ .input = input, .output = &stdout.interface });
     try stdout.interface.flush();
 }
 
