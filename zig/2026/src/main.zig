@@ -30,7 +30,7 @@ pub fn main(init: std.process.Init) !void {
     var buffer: [1024]u8 = undefined;
     var stdout: std.Io.File.Writer = .init(.stdout(), init.io, &buffer);
     const solve = parts[part - 1];
-    try solve(.{ .input = input, .output = &stdout.interface });
+    try solve(.{ .input = input, .output = &stdout.interface, .alloc = arena });
     try stdout.interface.flush();
 }
 
