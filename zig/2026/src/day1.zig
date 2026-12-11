@@ -6,7 +6,7 @@ const Item = struct {
     count: usize = 0,
 };
 
-pub fn part1(ctx: SolveContext) !void {
+pub fn part1(ctx: SolveContext) !u64 {
     var counter: std.AutoHashMapUnmanaged(u64, usize) = .empty;
     defer counter.deinit(ctx.alloc);
 
@@ -52,12 +52,12 @@ pub fn part1(ctx: SolveContext) !void {
         }
     }
 
-    const result = top[0].id * top[1].id * top[2].id;
-    std.debug.print("Result: {d}\n", .{result});
+    return top[0].id * top[1].id * top[2].id;
 }
 
-pub fn part2(ctx: SolveContext) !void {
+pub fn part2(ctx: SolveContext) !u64 {
     try ctx.output.writeAll("Day 1, part 2 is not implemented yet.\n");
+    return error.NotImplemented;
 }
 
 test "part 1" {
@@ -94,5 +94,8 @@ test "part 1" {
         .alloc = std.testing.allocator,
     };
 
-    _ = try part1(ctx);
+    const result = try part1(ctx);
+    std.debug.print("Part 1: {d}\n", .{result});
+
+    try std.testing.expectEqual(186276, result);
 }
