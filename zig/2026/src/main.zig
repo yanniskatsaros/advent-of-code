@@ -1,6 +1,8 @@
 const std = @import("std");
-const day1 = @import("day1.zig");
 const SolveContext = @import("solve.zig").SolveContext;
+
+const day1 = @import("day1.zig");
+const day2 = @import("day2.zig");
 
 const Solve = *const fn (SolveContext) anyerror!u64;
 
@@ -15,6 +17,7 @@ pub fn main(init: std.process.Init) !void {
 
     const parts: [2]Solve = switch (day) {
         1 => .{ day1.part1, day1.part2 },
+        2 => .{ day2.part1, day2.part2 },
         else => {
             std.debug.print("Day {d} is not set up yet.\n", .{day});
             std.process.exit(1);
